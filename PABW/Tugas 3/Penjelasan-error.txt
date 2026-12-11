@@ -1,0 +1,48 @@
+# DOKUMENTASI DETEKSI DAN PERBAIKAN ERROR
+**TUGAS PROYEK PENGEMBANGAN APLIKASI BERBASIS WEB #3**
+
+---
+
+Nama Mahasiswa : Amy Nurhidayat Syariffudin  
+NPM            : 2514101048 
+Mata Kuliah    : Pengembangan Aplikasi Berbasis Web  
+Semester       : 3  
+
+---
+
+### 1. ERROR DATABASE (#1046 - NO DATABASE SELECTED)
+
+**File**           : Database / phpMyAdmin  
+**Pesan Error**    : `#1046 - No database selected`  
+**Jenis Error**    : Database Error  
+**Penyebab**       : Query SQL dijalankan tanpa memilih database yang akan digunakan terlebih dahulu.  
+**Perbaikan**      : Memilih database `db_pendaftaran` sebelum menjalankan query SQL.  
+**Kode Baru**      :
+```sql
+USE db_pendaftaran;
+```
+
+---
+
+### 2. ERROR UNDEFINED VARIABLE ($db)
+
+**File**           : `proses-pendaftaran-2.php`  
+**Baris (Est)**    : Bagian query `mysqli_query`  
+**Pesan Error**    : `Undefined variable '$db'. intelephense(P1008)`  
+**Jenis Error**    : Code Analysis Warning (Intelephense)  
+**Penyebab**       : Intelephense pada VS Code tidak mengenali variabel `$db` yang didefinisikan di file `koneksi.php` ketika folder induk `PABW` dibuka sebagai workspace.  
+**Perbaikan**      : Mengubah pemanggilan file koneksi menggunakan `require_once` dengan menentukan lokasi file secara langsung.  
+**Kode Awal**      :
+```php
+include_once("koneksi.php");
+```
+**Kode Baru**      :
+```php
+require_once __DIR__ . "/koneksi.php";
+```
+
+---
+
+### KESIMPULAN
+
+Berdasarkan proses pengerjaan proyek, ditemukan dua kendala, yaitu database belum dipilih ketika menjalankan query SQL dan peringatan variabel `$db` yang tidak dikenali oleh Intelephense pada VS Code. Kendala tersebut diperbaiki dengan memilih database yang sesuai dan mengubah pemanggilan file koneksi menggunakan `require_once`. Setelah dilakukan perbaikan, koneksi database dan proses pendaftaran dapat berjalan dengan baik.
